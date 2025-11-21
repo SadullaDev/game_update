@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematika Test O'yini</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #ffcc00;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        main {
+            flex: 1;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .screen {
+            display: none;
+            text-align: center;
+        }
+
+        .active {
+            display: block;
+        }
+
+        h2 {
+            color: #ffcc00;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        h3 {
+            color: #ffcc00;
+            margin: 15px 0;
+        }
+
+        .btn {
+            background: linear-gradient(to right, #4e54c8, #8f94fb);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            margin: 10px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-start {
+            background: linear-gradient(to right, #00b09b, #96c93d);
+            font-size: 1.3rem;
+            padding: 15px 40px;
+        }
+
+        .btn-admin {
+            background: linear-gradient(to right, #b21f1f, #fdbb2d);
+            font-size: 1.3rem;
+            padding: 15px 40px;
+        }
+
+        .btn-questions {
+            background: linear-gradient(to right, #8f94fb, #4e54c8);
+            font-size: 1.3rem;
+            padding: 15px 40px;
+        }
+
+        .btn-danger {
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+        }
+
+        .btn-warning {
+            background: linear-gradient(to right, #f7971e, #ffd200);
+        }
+
+        .grade-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .grade-btn {
+            background: linear-gradient(to right, #1a2a6c, #b21f1f);
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .grade-btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(to right, #fdbb2d, #b21f1f);
+        }
+
+        .question-container {
+            margin: 20px 0;
+        }
+
+        .question {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: #fff;
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: scale(1.03);
+        }
+
+        .option.correct {
+            background: linear-gradient(to right, #00b09b, #96c93d);
+        }
+
+        .option.incorrect {
+            background: linear-gradient(to right, #b21f1f, #fdbb2d);
+        }
+
+        .timer {
+            font-size: 1.5rem;
+            margin: 15px 0;
+            color: #ffcc00;
+        }
+
+        .progress {
+            height: 10px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, #4e54c8, #8f94fb);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .score-container {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+            font-size: 1.2rem;
+        }
+
+        .score {
+            font-size: 2rem;
+            margin: 20px 0;
+            color: #ffcc00;
+        }
+
+        /* Yangi: Jamoa ekranlari uchun layout */
+        .team-layout {
+            display: grid;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .team-layout-1 {
+            grid-template-columns: 1fr;
+        }
+
+        .team-layout-2 {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .team-layout-3 {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+
+        .team-layout-4 {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+        }
+
+        .team-display {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .team-display.active {
+            border: 3px solid #ffcc00;
+            box-shadow: 0 0 15px #ffcc00;
+        }
+
+        .team-name {
+            font-size: 1.8rem;
+            color: #ffcc00;
+            margin-bottom: 10px;
+        }
+
+        .team-score {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .team-answer {
+            margin-top: 15px;
+            font-size: 1.2rem;
+            min-height: 30px;
+        }
+
+        /* Yangilangan reyting jadvali */
+        .leaderboard {
+            width: 100%;
+            margin-top: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .leaderboard-header {
+            display: grid;
+            grid-template-columns: 80px 1fr 120px 120px;
+            gap: 15px;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .leaderboard-item {
+            display: grid;
+            grid-template-columns: 80px 1fr 120px 120px;
+            gap: 15px;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.1);
+            margin: 8px 0;
+            border-radius: 8px;
+            align-items: center;
+            text-align: center;
+        }
+
+        .gold {
+            color: #ffd700;
+            background: radial-gradient(circle at 30% 30%, #ffd700, #ffed4e);
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .silver {
+            color: #c0c0c0;
+            background: radial-gradient(circle at 30% 30%, #c0c0c0, #e8e8e8);
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(192, 192, 192, 0.5);
+        }
+
+        .bronze {
+            color: #cd7f32;
+            background: radial-gradient(circle at 30% 30%, #cd7f32, #e6b17e);
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(205, 127, 50, 0.5);
+        }
+
+        .medal-icon {
+            font-size: 1.5rem;
+            margin-right: 5px;
+        }
+
+        /* Admin ekrani uchun uslublar */
+        .admin-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+            color: #ffcc00;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #ffcc00;
+        }
+
+        .option-input {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .option-input input {
+            flex: 1;
+            margin-right: 10px;
+        }
+
+        .option-input label {
+            margin-right: 10px;
+            min-width: 30px;
+        }
+
+        .btn-save {
+            background: linear-gradient(to right, #00b09b, #96c93d);
+            margin-top: 20px;
+        }
+
+        .btn-back {
+            background: linear-gradient(to right, #4e54c8, #8f94fb);
+            margin-top: 10px;
+        }
+
+        /* Savollar ekrani uchun uslublar */
+        .questions-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .grade-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .grade-tab {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .grade-tab.active {
+            background: #ffcc00;
+            color: #1a2a6c;
+            font-weight: bold;
+        }
+
+        .questions-list {
+            max-height: 500px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .question-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .question-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .question-option {
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+        }
+
+        .question-option.correct {
+            background: rgba(0, 176, 155, 0.3);
+            border: 1px solid #00b09b;
+        }
+
+        .question-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+
+        .question-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        footer {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        footer p {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .options {
+                grid-template-columns: 1fr;
+            }
+
+            .grade-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .team-layout-2,
+            .team-layout-3,
+            .team-layout-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .leaderboard-header,
+            .leaderboard-item {
+                grid-template-columns: 60px 1fr 80px 80px;
+                font-size: 0.9rem;
+                gap: 10px;
+                padding: 10px;
+            }
+
+            .question-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Matematika Test O'yini</h1>
+        <p>5-11 sinflar uchun interaktiv matematika testi</p>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Yangi: Welcome ekrani -->
+            <div id="welcome-screen" class="screen active">
+                <h2>Matematika Test O'yiniga Xush Kelibsiz!</h2>
+                <p>O'yinni boshlash, yangi savollar qo'shish yoki mavjud savollarni ko'rish uchun quyidagi tugmalardan birini tanlang:</p>
+                <button id="game-btn" class="btn btn-start">Game</button>
+                <button id="admin-btn" class="btn btn-admin">Admin</button>
+                <button id="questions-btn" class="btn btn-questions">Savollar</button>
+            </div>
+
+            <!-- Boshlash ekrani -->
+            <div id="start-screen" class="screen">
+                <h2>Matematika Test O'yiniga Xush Kelibsiz!</h2>
+                <p>Bu o'yinda siz matematika bilimingizni sinab ko'rishingiz mumkin. O'yin 5-11 sinflar darajasidagi
+                    savollarni o'z ichiga oladi.</p>
+                <button id="start-btn" class="btn btn-start">O'yinni Boshlash</button>
+            </div>
+
+            <!-- Sinf tanlash ekrani -->
+            <div id="grade-screen" class="screen">
+                <h2>Sinfingizni Tanlang</h2>
+                <p>Quyidagi sinflardan birini tanlang:</p>
+                <div class="grade-buttons">
+                    <button class="grade-btn btn" data-grade="5">5-sinf</button>
+                    <button class="grade-btn btn" data-grade="6">6-sinf</button>
+                    <button class="grade-btn btn" data-grade="7">7-sinf</button>
+                    <button class="grade-btn btn" data-grade="8">8-sinf</button>
+                    <button class="grade-btn btn" data-grade="9">9-sinf</button>
+                    <button class="grade-btn btn" data-grade="10">10-sinf</button>
+                    <button class="grade-btn btn" data-grade="11">11-sinf</button>
+                </div>
+            </div>
+
+            <!-- Jamoa tanlash ekrani -->
+            <div id="team-screen" class="screen">
+                <h2>Jamoa Tanlash</h2>
+                <p>Nechta jamoa ishtirok etadi?</p>
+                <div class="team-buttons">
+                    <button class="btn team-count-btn" data-teams="1">1 Jamoa</button>
+                    <button class="btn team-count-btn" data-teams="2">2 Jamoa</button>
+                    <button class="btn team-count-btn" data-teams="3">3 Jamoa</button>
+                    <button class="btn team-count-btn" data-teams="4">4 Jamoa</button>
+                </div>
+                <div id="team-names-container" style="display: none; margin-top: 20px;">
+                    <h3>Jamoalarga nom bering:</h3>
+                    <div id="team-inputs"></div>
+                    <button id="start-game-btn" class="btn">O'yinni Boshlash</button>
+                </div>
+            </div>
+
+            <!-- O'yin ekrani -->
+            <div id="game-screen" class="screen">
+                <div class="progress">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+                <div class="score-container">
+                    <div>Savol: <span id="question-count">1</span>/<span id="total-questions">10</span></div>
+                    <div>Qolgan vaqt: <span id="timer" class="timer">30</span> soniya</div>
+                </div>
+                <div class="question-container">
+                    <div id="question" class="question"></div>
+                    <div id="options" class="options"></div>
+                </div>
+                <div id="team-displays" class="team-layout team-layout-1"></div>
+            </div>
+
+            <!-- Natija ekrani -->
+            <div id="result-screen" class="screen">
+                <h1>O'yin Tugadi!</h1>
+                <div id="final-score" class="score"></div>
+                <div id="final-team-displays" class="team-layout team-layout-1"></div>
+                <button id="restart-btn" class="btn">Yana O'ynash</button>
+                <div class="leaderboard">
+                    <h2>🏆 Hozirgi O'yin Reytingi 🏆</h2>
+                    <div class="leaderboard-header">
+                        <div>O'rin</div>
+                        <div>Jamoa Nomi</div>
+                        <div>Ball</div>
+                        <div>Vaqt</div>
+                    </div>
+                    <div id="current-leaderboard-list"></div>
+                </div>
+            </div>
+
+            <!-- Yangi: Admin ekrani -->
+            <div id="admin-screen" class="screen">
+                <h2>Savol Qo'shish</h2>
+                <div class="admin-container">
+                    <div class="form-group">
+                        <label for="grade-select">Sinfni tanlang:</label>
+                        <select id="grade-select" class="form-control">
+                            <option value="5">5-sinf</option>
+                            <option value="6">6-sinf</option>
+                            <option value="7">7-sinf</option>
+                            <option value="8">8-sinf</option>
+                            <option value="9">9-sinf</option>
+                            <option value="10">10-sinf</option>
+                            <option value="11">11-sinf</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="question-text">Savol matni:</label>
+                        <textarea id="question-text" class="form-control" rows="3" placeholder="Savolni kiriting..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Variantlar:</label>
+                        <div class="option-input">
+                            <label>A)</label>
+                            <input type="text" id="option-a" class="form-control" placeholder="A variant">
+                        </div>
+                        <div class="option-input">
+                            <label>B)</label>
+                            <input type="text" id="option-b" class="form-control" placeholder="B variant">
+                        </div>
+                        <div class="option-input">
+                            <label>C)</label>
+                            <input type="text" id="option-c" class="form-control" placeholder="C variant">
+                        </div>
+                        <div class="option-input">
+                            <label>D)</label>
+                            <input type="text" id="option-d" class="form-control" placeholder="D variant">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="correct-answer">To'g'ri javob:</label>
+                        <select id="correct-answer" class="form-control">
+                            <option value="0">A variant</option>
+                            <option value="1">B variant</option>
+                            <option value="2">C variant</option>
+                            <option value="3">D variant</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="question-time">Savol uchun vaqt (soniya):</label>
+                        <input type="number" id="question-time" class="form-control" value="30" min="10" max="120">
+                    </div>
+                    
+                    <button id="save-question-btn" class="btn btn-save">Savolni Saqlash</button>
+                    <button id="back-to-welcome-btn" class="btn btn-back">Orqaga</button>
+                </div>
+            </div>
+
+            <!-- Yangi: Savollar ekrani -->
+            <div id="questions-screen" class="screen">
+                <h2>Barcha Savollar</h2>
+                <div class="questions-container">
+                    <div class="grade-tabs">
+                        <div class="grade-tab active" data-grade="all">Barcha sinflar</div>
+                        <div class="grade-tab" data-grade="5">5-sinf</div>
+                        <div class="grade-tab" data-grade="6">6-sinf</div>
+                        <div class="grade-tab" data-grade="7">7-sinf</div>
+                        <div class="grade-tab" data-grade="8">8-sinf</div>
+                        <div class="grade-tab" data-grade="9">9-sinf</div>
+                        <div class="grade-tab" data-grade="10">10-sinf</div>
+                        <div class="grade-tab" data-grade="11">11-sinf</div>
+                    </div>
+                    
+                    <div class="questions-list" id="questions-list">
+                        <!-- Savollar bu yerda ko'rsatiladi -->
+                    </div>
+                    
+                    <button id="back-to-welcome-from-questions" class="btn btn-back">Orqaga</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 Matematika Test O'yini. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <script>
+        // Savollar bazasi - localStorage'dan yuklanadi yoki bo'sh o'rnatiladi
+        let quizData = JSON.parse(localStorage.getItem('quizData')) || {
+            "5": { "questions": [] },
+            "6": { "questions": [] },
+            "7": { "questions": [] },
+            "8": { "questions": [] },
+            "9": { "questions": [] },
+            "10": { "questions": [] },
+            "11": { "questions": [] }
+        };
+
+        // DOM Elementlari
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const startScreen = document.getElementById('start-screen');
+        const gradeScreen = document.getElementById('grade-screen');
+        const teamScreen = document.getElementById('team-screen');
+        const gameScreen = document.getElementById('game-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const adminScreen = document.getElementById('admin-screen');
+        const questionsScreen = document.getElementById('questions-screen');
+        
+        const gameBtn = document.getElementById('game-btn');
+        const adminBtn = document.getElementById('admin-btn');
+        const questionsBtn = document.getElementById('questions-btn');
+        const startBtn = document.getElementById('start-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const questionElement = document.getElementById('question');
+        const optionsElement = document.getElementById('options');
+        const timerElement = document.getElementById('timer');
+        const progressBar = document.getElementById('progress-bar');
+        const questionCountElement = document.getElementById('question-count');
+        const totalQuestionsElement = document.getElementById('total-questions');
+        const finalScoreElement = document.getElementById('final-score');
+        const currentLeaderboardList = document.getElementById('current-leaderboard-list');
+        const teamDisplaysElement = document.getElementById('team-displays');
+        const finalTeamDisplaysElement = document.getElementById('final-team-displays');
+        const teamInputsContainer = document.getElementById('team-inputs');
+        const teamNamesContainer = document.getElementById('team-names-container');
+        const startGameBtn = document.getElementById('start-game-btn');
+        
+        // Admin ekrani elementlari
+        const gradeSelect = document.getElementById('grade-select');
+        const questionText = document.getElementById('question-text');
+        const optionA = document.getElementById('option-a');
+        const optionB = document.getElementById('option-b');
+        const optionC = document.getElementById('option-c');
+        const optionD = document.getElementById('option-d');
+        const correctAnswer = document.getElementById('correct-answer');
+        const questionTime = document.getElementById('question-time');
+        const saveQuestionBtn = document.getElementById('save-question-btn');
+        const backToWelcomeBtn = document.getElementById('back-to-welcome-btn');
+        
+        // Savollar ekrani elementlari
+        const questionsList = document.getElementById('questions-list');
+        const gradeTabs = document.querySelectorAll('.grade-tab');
+        const backToWelcomeFromQuestions = document.getElementById('back-to-welcome-from-questions');
+
+        // O'yin o'zgaruvchilari
+        let currentGrade = null;
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let timer;
+        let timeLeft;
+        let teams = [];
+        let currentTeamIndex = 0;
+        let teamScores = [];
+        let teamTimes = []; // Har bir jamoa uchun umumiy vaqt
+        let teamLayoutClass = 'team-layout-1';
+        let gameStartTime = 0;
+        let currentQuestions = []; // O'yinda ishlatiladigan savollar
+
+        // Welcome ekrani boshlash
+        gameBtn.addEventListener('click', () => showScreen(startScreen));
+        adminBtn.addEventListener('click', () => showScreen(adminScreen));
+        questionsBtn.addEventListener('click', () => {
+            showScreen(questionsScreen);
+            displayAllQuestions();
+        });
+
+        // O'yinni boshlash
+        startBtn.addEventListener('click', showGradeScreen);
+        restartBtn.addEventListener('click', restartGame);
+
+        // Sinf tanlash
+        document.querySelectorAll('.grade-btn').forEach(button => {
+            button.addEventListener('click', function () {
+                currentGrade = this.getAttribute('data-grade');
+                showTeamScreen();
+            });
+        });
+
+        // Jamoa sonini tanlash
+        document.querySelectorAll('.team-count-btn').forEach(button => {
+            button.addEventListener('click', function () {
+                const teamCount = parseInt(this.getAttribute('data-teams'));
+                setupTeams(teamCount);
+
+                // Layout klassini o'rnatish
+                teamLayoutClass = `team-layout-${teamCount}`;
+            });
+        });
+
+        // O'yinni boshlash tugmasi
+        startGameBtn.addEventListener('click', startGame);
+
+        // Admin ekrani funksiyalari
+        saveQuestionBtn.addEventListener('click', saveQuestion);
+        backToWelcomeBtn.addEventListener('click', () => showScreen(welcomeScreen));
+
+        // Savollar ekrani funksiyalari
+        gradeTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Barcha tablardan active klassini olib tashlash
+                gradeTabs.forEach(t => t.classList.remove('active'));
+                // Tanlangan tabga active klassini qo'shish
+                this.classList.add('active');
+                // Savollarni yangilash
+                displayAllQuestions(this.getAttribute('data-grade'));
+            });
+        });
+        
+        backToWelcomeFromQuestions.addEventListener('click', () => showScreen(welcomeScreen));
+
+        // Ekranlarni ko'rsatish funksiyalari
+        function showGradeScreen() {
+            showScreen(gradeScreen);
+        }
+
+        function showTeamScreen() {
+            showScreen(teamScreen);
+        }
+
+        function showGameScreen() {
+            showScreen(gameScreen);
+        }
+
+        function showResultScreen() {
+            showScreen(resultScreen);
+            displayFinalResults();
+        }
+
+        function showScreen(screen) {
+            welcomeScreen.classList.remove('active');
+            startScreen.classList.remove('active');
+            gradeScreen.classList.remove('active');
+            teamScreen.classList.remove('active');
+            gameScreen.classList.remove('active');
+            resultScreen.classList.remove('active');
+            adminScreen.classList.remove('active');
+            questionsScreen.classList.remove('active');
+            screen.classList.add('active');
+        }
+
+        // Jamoalarni sozlash
+        function setupTeams(teamCount) {
+            teams = [];
+            teamScores = Array(teamCount).fill(0);
+            teamTimes = Array(teamCount).fill(0);
+
+            teamInputsContainer.innerHTML = '';
+            for (let i = 0; i < teamCount; i++) {
+                const inputDiv = document.createElement('div');
+                inputDiv.innerHTML = `
+                    <input type="text" id="team-${i}" placeholder="Jamoa ${i + 1} nomi" class="team-input" style="padding: 10px; margin: 5px; border-radius: 5px; border: none; width: 80%;">
+                `;
+                teamInputsContainer.appendChild(inputDiv);
+            }
+
+            teamNamesContainer.style.display = 'block';
+        }
+
+        // O'yinni boshlash
+        function startGame() {
+            // Jamoa nomlarini olish
+            teams = [];
+            const teamInputs = document.querySelectorAll('.team-input');
+            teamInputs.forEach(input => {
+                if (input.value.trim() === '') {
+                    teams.push(`Jamoa ${teams.length + 1}`);
+                } else {
+                    teams.push(input.value.trim());
+                }
+            });
+
+            currentQuestionIndex = 0;
+            score = 0;
+            currentTeamIndex = 0;
+            teamScores = Array(teams.length).fill(0);
+            teamTimes = Array(teams.length).fill(0);
+            gameStartTime = Date.now();
+
+            // Savollarni random tanlash
+            const allQuestions = quizData[currentGrade].questions;
+            if (allQuestions.length === 0) {
+                alert("Bu sinf uchun hali savollar mavjud emas. Iltimos, Admin bo'limida savol qo'shing.");
+                showScreen(welcomeScreen);
+                return;
+            }
+
+            // 10 ta random savol tanlash
+            currentQuestions = getRandomQuestions(allQuestions, 10);
+
+            // Jamoa displeylarini yaratish
+            createTeamDisplays();
+
+            showGameScreen();
+            loadQuestion();
+        }
+
+        // Random savollar tanlash
+        function getRandomQuestions(questions, count) {
+            if (questions.length <= count) {
+                return [...questions]; // Barcha savollarni qaytarish
+            }
+            
+            const shuffled = [...questions].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, count);
+        }
+
+        // Jamoa displeylarini yaratish
+        function createTeamDisplays() {
+            teamDisplaysElement.innerHTML = '';
+            teamDisplaysElement.className = `team-layout ${teamLayoutClass}`;
+
+            teams.forEach((team, index) => {
+                const teamDisplay = document.createElement('div');
+                teamDisplay.className = 'team-display';
+                teamDisplay.id = `team-display-${index}`;
+                teamDisplay.innerHTML = `
+                    <div class="team-name">${team}</div>
+                    <div class="team-score">${teamScores[index]}</div>
+                    <div class="team-answer"></div>
+                `;
+                teamDisplaysElement.appendChild(teamDisplay);
+            });
+
+            // Faol jamoa displeyni belgilash
+            updateActiveTeamDisplay();
+        }
+
+        // Faol jamoa displeyni yangilash
+        function updateActiveTeamDisplay() {
+            // Barcha displeylardan active klassini olib tashlash
+            document.querySelectorAll('.team-display').forEach(display => {
+                display.classList.remove('active');
+            });
+
+            // Faol jamoa displeyiga active klassini qo'shish
+            const activeDisplay = document.getElementById(`team-display-${currentTeamIndex}`);
+            if (activeDisplay) {
+                activeDisplay.classList.add('active');
+            }
+        }
+
+        // O'yinni qayta boshlash
+        function restartGame() {
+            showScreen(welcomeScreen);
+        }
+
+        // Savolni yuklash
+        function loadQuestion() {
+            resetState();
+
+            if (currentQuestionIndex >= currentQuestions.length) {
+                endGame();
+                return;
+            }
+
+            const currentQuestion = currentQuestions[currentQuestionIndex];
+            questionElement.textContent = currentQuestion.question;
+
+            // Savol soni va progressni yangilash
+            questionCountElement.textContent = currentQuestionIndex + 1;
+            totalQuestionsElement.textContent = currentQuestions.length;
+            progressBar.style.width = `${((currentQuestionIndex) / currentQuestions.length) * 100}%`;
+
+            // Variantlarni yaratish
+            currentQuestion.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.classList.add('option');
+                button.addEventListener('click', () => selectAnswer(index));
+                optionsElement.appendChild(button);
+            });
+
+            // Taymerni boshlash
+            timeLeft = currentQuestion.time;
+            timerElement.textContent = timeLeft;
+            clearInterval(timer);
+            timer = setInterval(updateTimer, 1000);
+
+            // Jamoa displeylarini yangilash
+            updateTeamDisplays();
+        }
+
+        // Holatni tiklash
+        function resetState() {
+            while (optionsElement.firstChild) {
+                optionsElement.removeChild(optionsElement.firstChild);
+            }
+        }
+
+        // Taymerni yangilash
+        function updateTimer() {
+            timeLeft--;
+            timerElement.textContent = timeLeft;
+
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                nextQuestion();
+            }
+        }
+
+        // Jamoa displeylarini yangilash
+        function updateTeamDisplays() {
+            teams.forEach((team, index) => {
+                const teamDisplay = document.getElementById(`team-display-${index}`);
+                if (teamDisplay) {
+                    const scoreElement = teamDisplay.querySelector('.team-score');
+                    scoreElement.textContent = teamScores[index];
+                }
+            });
+            updateActiveTeamDisplay();
+        }
+
+        // Javobni tanlash
+        function selectAnswer(selectedIndex) {
+            clearInterval(timer);
+            const currentQuestion = currentQuestions[currentQuestionIndex];
+            const options = document.querySelectorAll('.option');
+
+            // Vaqtni hisoblash
+            const questionTime = currentQuestion.time - timeLeft;
+            teamTimes[currentTeamIndex] += questionTime;
+
+            // To'g'ri javobni ko'rsatish
+            options[currentQuestion.correct].classList.add('correct');
+
+            // Jamoa javobini ko'rsatish
+            const teamDisplay = document.getElementById(`team-display-${currentTeamIndex}`);
+            if (teamDisplay) {
+                const answerElement = teamDisplay.querySelector('.team-answer');
+                answerElement.textContent = `Javob: ${currentQuestion.options[selectedIndex]} (${questionTime}s)`;
+
+                if (selectedIndex === currentQuestion.correct) {
+                    answerElement.style.color = '#00ff00';
+                } else {
+                    answerElement.style.color = '#ff0000';
+                }
+            }
+
+            if (selectedIndex !== currentQuestion.correct) {
+                options[selectedIndex].classList.add('incorrect');
+            } else {
+                // To'g'ri javob - ball qo'shish
+                const points = timeLeft * 10;
+                teamScores[currentTeamIndex] += points;
+                updateTeamDisplays();
+            }
+
+            // Keyingi jamoa
+            currentTeamIndex = (currentTeamIndex + 1) % teams.length;
+
+            // Keyingi savolga o'tish
+            setTimeout(nextQuestion, 3000);
+        }
+
+        // Keyingi savol
+        function nextQuestion() {
+            currentQuestionIndex++;
+            loadQuestion();
+        }
+
+        // O'yinni tugatish
+        function endGame() {
+            showResultScreen();
+
+            // Hozirgi o'yin natijalarini ko'rsatish
+            displayCurrentGameLeaderboard();
+        }
+
+        // Yakuniy natijalarni ko'rsatish
+        function displayFinalResults() {
+            finalTeamDisplaysElement.innerHTML = '';
+            finalTeamDisplaysElement.className = `team-layout ${teamLayoutClass}`;
+
+            // G'olibni aniqlash
+            let maxScore = Math.max(...teamScores);
+            let winningTeams = teams.filter((team, index) => teamScores[index] === maxScore);
+
+            teams.forEach((team, index) => {
+                const teamDisplay = document.createElement('div');
+                teamDisplay.className = 'team-display';
+                teamDisplay.innerHTML = `
+                    <div class="team-name">${team}</div>
+                    <div class="team-score">${teamScores[index]}</div>
+                    <div style="margin-top: 10px;">Umumiy vaqt: ${teamTimes[index]}s</div>
+                `;
+                if (teamScores[index] === maxScore) {
+                    teamDisplay.style.background = 'linear-gradient(to right, #00b09b, #96c93d)';
+                    teamDisplay.innerHTML += `<div style="margin-top: 10px; font-weight: bold;">🏆 G'olib!</div>`;
+                }
+                finalTeamDisplaysElement.appendChild(teamDisplay);
+            });
+
+            if (winningTeams.length === 1) {
+                finalScoreElement.textContent = `G'olib: ${winningTeams[0]} - ${maxScore} ball`;
+            } else {
+                finalScoreElement.textContent = `Durang: ${winningTeams.join(', ')} - ${maxScore} ball`;
+            }
+        }
+
+        // Hozirgi o'yin reytingini ko'rsatish
+        function displayCurrentGameLeaderboard() {
+            currentLeaderboardList.innerHTML = '';
+
+            // Jamoalarni ballari va vaqtlari bo'yicha saralash
+            const sortedTeams = teams.map((team, index) => ({
+                name: team,
+                score: teamScores[index],
+                time: teamTimes[index]
+            })).sort((a, b) => {
+                if (b.score !== a.score) {
+                    return b.score - a.score;
+                }
+                return a.time - b.time;
+            });
+
+            if (sortedTeams.length === 0) {
+                currentLeaderboardList.innerHTML = '<div style="text-align: center; padding: 20px; opacity: 0.7;">Natijalar mavjud emas</div>';
+                return;
+            }
+
+            sortedTeams.forEach((team, index) => {
+                const leaderboardItem = document.createElement('div');
+                leaderboardItem.className = 'leaderboard-item';
+
+                // Medal ranglari va ikonkalari
+                let rankClass = '';
+                let medalIcon = '';
+                if (index === 0) {
+                    rankClass = 'gold';
+                    medalIcon = '🥇';
+                } else if (index === 1) {
+                    rankClass = 'silver';
+                    medalIcon = '🥈';
+                } else if (index === 2) {
+                    rankClass = 'bronze';
+                    medalIcon = '🥉';
+                }
+
+                leaderboardItem.innerHTML = `
+                    <div class="leaderboard-rank ${rankClass}">
+                        ${medalIcon} ${index + 1}
+                    </div>
+                    <div class="leaderboard-name">${team.name}</div>
+                    <div class="leaderboard-score">${team.score}</div>
+                    <div class="leaderboard-time">${team.time}s</div>
+                `;
+                currentLeaderboardList.appendChild(leaderboardItem);
+            });
+        }
+
+        // Savolni saqlash
+        function saveQuestion() {
+            const grade = gradeSelect.value;
+            const question = questionText.value.trim();
+            const options = [
+                optionA.value.trim(),
+                optionB.value.trim(),
+                optionC.value.trim(),
+                optionD.value.trim()
+            ];
+            const correct = parseInt(correctAnswer.value);
+            const time = parseInt(questionTime.value);
+
+            // Validatsiya
+            if (!question) {
+                alert("Iltimos, savol matnini kiriting!");
+                return;
+            }
+
+            for (let i = 0; i < options.length; i++) {
+                if (!options[i]) {
+                    alert(`Iltimos, ${String.fromCharCode(65 + i)} variantini kiriting!`);
+                    return;
+                }
+            }
+
+            // Yangi savolni yaratish
+            const newQuestion = {
+                id: quizData[grade].questions.length + 1,
+                question: question,
+                options: options,
+                correct: correct,
+                time: time
+            };
+
+            // Savolni ma'lumotlar bazasiga qo'shish
+            quizData[grade].questions.push(newQuestion);
+
+            // localStorage'ga saqlash
+            localStorage.setItem('quizData', JSON.stringify(quizData));
+
+            // Formani tozalash
+            questionText.value = '';
+            optionA.value = '';
+            optionB.value = '';
+            optionC.value = '';
+            optionD.value = '';
+            correctAnswer.value = '0';
+            questionTime.value = '30';
+
+            alert(`Savol muvaffaqiyatli saqlandi! ${grade}-sinf uchun jami savollar soni: ${quizData[grade].questions.length}`);
+        }
+
+        // Barcha savollarni ko'rsatish
+        function displayAllQuestions(selectedGrade = 'all') {
+            questionsList.innerHTML = '';
+            
+            let hasQuestions = false;
+            
+            // Barcha sinflar bo'yicha savollarni ko'rsatish
+            for (const grade in quizData) {
+                if (selectedGrade !== 'all' && grade !== selectedGrade) continue;
+                
+                const questions = quizData[grade].questions;
+                if (questions.length === 0) continue;
+                
+                hasQuestions = true;
+                
+                // Sinf sarlavhasi
+                const gradeHeader = document.createElement('h3');
+                gradeHeader.textContent = `${grade}-sinf savollari (${questions.length} ta)`;
+                questionsList.appendChild(gradeHeader);
+                
+                // Har bir savolni ko'rsatish
+                questions.forEach((question, index) => {
+                    const questionItem = document.createElement('div');
+                    questionItem.className = 'question-item';
+                    
+                    const optionsHtml = question.options.map((option, i) => 
+                        `<div class="question-option ${i === question.correct ? 'correct' : ''}">${String.fromCharCode(65 + i)}) ${option}</div>`
+                    ).join('');
+                    
+                    questionItem.innerHTML = `
+                        <div class="question-text">${question.id}. ${question.question}</div>
+                        <div class="question-options">${optionsHtml}</div>
+                        <div class="question-meta">
+                            <span>Vaqt: ${question.time} soniya</span>
+                            <span>To'g'ri javob: ${String.fromCharCode(65 + question.correct)}</span>
+                        </div>
+                        <div class="question-actions">
+                            <button class="btn btn-warning edit-question" data-grade="${grade}" data-index="${index}">Tahrirlash</button>
+                            <button class="btn btn-danger delete-question" data-grade="${grade}" data-index="${index}">O'chirish</button>
+                        </div>
+                    `;
+                    
+                    questionsList.appendChild(questionItem);
+                });
+            }
+            
+            if (!hasQuestions) {
+                questionsList.innerHTML = '<div style="text-align: center; padding: 20px; opacity: 0.7;">Hozircha savollar mavjud emas</div>';
+            }
+            
+            // Tahrirlash va o'chirish tugmalariga event listener qo'shish
+            document.querySelectorAll('.edit-question').forEach(button => {
+                button.addEventListener('click', function() {
+                    const grade = this.getAttribute('data-grade');
+                    const index = parseInt(this.getAttribute('data-index'));
+                    editQuestion(grade, index);
+                });
+            });
+            
+            document.querySelectorAll('.delete-question').forEach(button => {
+                button.addEventListener('click', function() {
+                    const grade = this.getAttribute('data-grade');
+                    const index = parseInt(this.getAttribute('data-index'));
+                    deleteQuestion(grade, index);
+                });
+            });
+        }
+
+        // Savolni tahrirlash
+        function editQuestion(grade, index) {
+            const question = quizData[grade].questions[index];
+            
+            // Formani to'ldirish
+            gradeSelect.value = grade;
+            questionText.value = question.question;
+            optionA.value = question.options[0];
+            optionB.value = question.options[1];
+            optionC.value = question.options[2];
+            optionD.value = question.options[3];
+            correctAnswer.value = question.correct;
+            questionTime.value = question.time;
+            
+            // Saqlash tugmasini o'zgartirish
+            saveQuestionBtn.textContent = "O'zgarishlarni Saqlash";
+            saveQuestionBtn.onclick = function() {
+                updateQuestion(grade, index);
+            };
+            
+            // Admin ekraniga o'tish
+            showScreen(adminScreen);
+        }
+
+        // Savolni yangilash
+        function updateQuestion(grade, index) {
+            const question = questionText.value.trim();
+            const options = [
+                optionA.value.trim(),
+                optionB.value.trim(),
+                optionC.value.trim(),
+                optionD.value.trim()
+            ];
+            const correct = parseInt(correctAnswer.value);
+            const time = parseInt(questionTime.value);
+
+            // Validatsiya
+            if (!question) {
+                alert("Iltimos, savol matnini kiriting!");
+                return;
+            }
+
+            for (let i = 0; i < options.length; i++) {
+                if (!options[i]) {
+                    alert(`Iltimos, ${String.fromCharCode(65 + i)} variantini kiriting!`);
+                    return;
+                }
+            }
+
+            // Savolni yangilash
+            quizData[grade].questions[index] = {
+                id: quizData[grade].questions[index].id,
+                question: question,
+                options: options,
+                correct: correct,
+                time: time
+            };
+
+            // localStorage'ga saqlash
+            localStorage.setItem('quizData', JSON.stringify(quizData));
+
+            // Formani tozalash
+            questionText.value = '';
+            optionA.value = '';
+            optionB.value = '';
+            optionC.value = '';
+            optionD.value = '';
+            correctAnswer.value = '0';
+            questionTime.value = '30';
+
+            // Saqlash tugmasini qayta tiklash
+            saveQuestionBtn.textContent = "Savolni Saqlash";
+            saveQuestionBtn.onclick = saveQuestion;
+
+            alert("Savol muvaffaqiyatli yangilandi!");
+            showScreen(questionsScreen);
+            displayAllQuestions();
+        }
+
+        // Savolni o'chirish
+        function deleteQuestion(grade, index) {
+            if (confirm("Haqiqatan ham bu savolni o'chirmoqchimisiz?")) {
+                quizData[grade].questions.splice(index, 1);
+                
+                // ID larni qayta tartiblash
+                quizData[grade].questions.forEach((question, i) => {
+                    question.id = i + 1;
+                });
+                
+                // localStorage'ga saqlash
+                localStorage.setItem('quizData', JSON.stringify(quizData));
+                
+                alert("Savol muvaffaqiyatli o'chirildi!");
+                displayAllQuestions();
+            }
+        }
+    </script>
+</body>
+
+</html>
